@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Amoulaaaaa! 🎂💚</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-color: #f2fbf6;
+      --primary: #16a34a;
+      --primary-dark: #15803d;
+      --secondary: #86efac;
+      --accent: #0d9488;
+      --card-bg: #ffffff;
+      --text-main: #143322;
+      --text-muted: #4b6b58;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-color);
+      background-image: radial-gradient(#bbf7d0 1.5px, transparent 1.5px);
+      background-size: 26px 26px;
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 50px 20px 30px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: var(--primary-dark);
+      border: 1px solid #86efac;
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.3rem, 6vw, 3.8rem);
+      color: var(--primary-dark);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 24px;
+    }
+
+    .btn-main {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.35);
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 32px 24px;
+      margin: 28px 0;
+      border: 2px solid #dcfce7;
+      box-shadow: 0 10px 28px rgba(20, 51, 34, 0.05);
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.65rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    /* Interactive Cake */
+    
+/* Interactive Cake - Fixed & Clean */
+    .cake-wrapper {
+      display: inline-block;
+      cursor: pointer;
+      user-select: none;
+      margin: 10px auto;
+    }
+
+    .cake {
+      position: relative;
+      width: 220px;
+      height: 150px;
+      margin: 45px auto 12px;
+    }
+
+    .plate {
+      width: 260px;
+      height: 14px;
+      background: linear-gradient(to right, #cbd5e1, #f1f5f9, #cbd5e1);
+      border-radius: 50px;
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .layer-bottom {
+      width: 220px;
+      height: 62px;
+      background: linear-gradient(180deg, #22c55e, #15803d);
+      border-radius: 16px 16px 8px 8px;
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.1);
+    }
+
+    .layer-top {
+      width: 176px;
+      height: 50px;
+      background: linear-gradient(180deg, #86efac, #4ade80);
+      border-radius: 16px 16px 0 0;
+      position: absolute;
+      bottom: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .icing {
+      width: 182px;
+      height: 18px;
+      background: #dcfce7;
+      border-radius: 16px 16px 22px 22px;
+      position: absolute;
+      bottom: 98px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 4px 0 #dcfce7;
+      z-index: 2;
+    }
+
+    .icing::before {
+      content: "🍒  🍒  🍒";
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 14px;
+      white-space: nowrap;
+      z-index: 3;
+    }
+
+    .candles {
+      position: absolute;
+      bottom: 116px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: flex-end;
+      gap: 24px;
+      z-index: 4;
+    }
+
+    .candle {
+      width: 10px;
+      height: 34px;
+      background: repeating-linear-gradient(45deg, #16a34a, #16a34a 5px, #ffffff 5px, #ffffff 10px);
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .flame {
+      width: 12px;
+      height: 18px;
+      background: radial-gradient(circle at 50% 80%, #fff, #facc15 45%, #f97316 90%);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: absolute;
+      top: -20px;
+      left: -1px;
+      box-shadow: 0 0 12px #facc15;
+      animation: flicker 0.6s infinite alternate;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: scale(0);
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      100% { transform: scale(1.1) rotate(2deg); }
+    }
+
+    .wish-msg {
+      margin-top: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      min-height: 28px;
+    }
+    
+
+    
+
+    /* Flip Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .flip-card {
+      height: 175px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .flip-front {
+      background: #f0fdf4;
+      border: 2px dashed #4ade80;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .flip-front span {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .flip-back {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      transform: rotateY(180deg);
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    /* Letter */
+    .envelope-box {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 20px;
+      padding: 24px;
+      max-width: 620px;
+      margin: 0 auto;
+      cursor: pointer;
+    }
+
+    .letter-content {
+      display: none;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 2px dashed #86efac;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .envelope-box.open .letter-content {
+      display: block;
+    }
+
+    /* Photo Gallery */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .photo-card {
+      background: #f8fafc;
+      border: 2px solid #dcfce7;
+      border-radius: 18px;
+      overflow: hidden;
+      text-align: left;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      object-position:center 40%;
+      display: block;
+    }
+
+    .photo-caption {
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 10px 45px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    .image-right-focus{
+      object-fit: cover;
+      object-position: 75% 18%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- ==========================================
+         1. WELCOME HEADER (Change her name here)
+    =========================================== -->
+    <header>
+      <div class="badge">💚 BIOMEDICAL ENGINEER & BIRTHDAY QUEEN 💚</div>
+      <!-- Replace "Bestie" with your friend's name -->
+      <h1>Happy Birthday, Bestie! 🎂🌿</h1>
+      <p class="subtitle">
+        Calibrating a brand-new year of big smiles, zero bugs, endless green vibes, and everything your kind heart deserves.
+      </p>
+      <button class="btn-main" onclick="launchConfetti()">Celebrate! 🎉</button>
+    </header>
+
+    <!-- ==========================================
+         2. INTERACTIVE CAKE
+    =========================================== -->
+    <section class="section-card">
+      <h2 class="section-title">Make a Wish & Blow the Candles 🕯️</h2>
+      <p class="section-desc">Tap the cake to blow out the candles and send your wish into the universe.</p>
+
+      <div class="cake-wrapper" onclick="blowCandles()">
+        <div class="cake">
+          <div class="candles">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+          </div>
+          <div class="icing"></div>
+          <div class="layer-top"></div>
+          <div class="layer-bottom"></div>
+          <div class="plate"></div>
+        </div>
+      </div>
+
+      <div class="wish-msg" id="wishText">✨ Close your eyes and make a wish...</div>
+    </section>
+
+    <!-- ==========================================
+         3. WHY YOU'RE THE BEST (Edit cards here)
+    =========================================== -->
+    <section class="section-card">
+      <h2 class="section-title">Why You're Literally the Best 💚</h2>
+      <p class="section-desc">Tap each card to flip it.</p>
+
+      <div class="cards-grid">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span>🩺</span>
+              Reason #1
+            </div>
+            <div class="flip-back">
+              Fixing medical devices by day, fixing my mood with one text by night!
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span>🌿</span>
+              Reason #2
+            </div>
+            <div class="flip-back">
+              Your energy is pure green-flag peace, loyalty, and genuine warmth.
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span>✨</span>
+              Reason #3
+            </div>
+            <div class="flip-back">
+              Every hangout with you turns into my favorite memory without even trying.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         4. BIRTHDAY LETTER (Edit your message here)
+    =========================================== -->
+    <section class="section-card">
+      <h2 class="section-title">A Little Note for You 💌</h2>
+      <p class="section-desc">Click the box below to open your birthday note.</p>
+
+      <div class="envelope-box" onclick="this.classList.toggle('open')">
+        <div style="font-size: 2.3rem;">📩</div>
+        <strong style="color: var(--primary-dark);">Tap to open</strong>
+
+        <div class="letter-content">
+          <p>Hey my favourite engineer,</p>
+          <br>
+          <p>
+            Happy birthday! Thank you for being the smartest, sweetest, most dependable friend in my corner.
+            May this new year bring you success, calm days, good health, and lots of reasons to laugh out loud.
+          </p>
+          <br>
+          <p><strong>Here's to another year of us — always rooting for you! 💚</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         5. PHOTO MEMORIES (Put your photos here)
+         Tip: Put your image files in the same folder
+         as index.html and update src="photo1.jpg"
+    =========================================== -->
+    <!-- ==========================================
+         5. PHOTO MEMORIES
+    =========================================== -->
+    <section class="section-card">
+      <h2 class="section-title">Us in Frames 📸</h2>
+      <p class="section-desc">Some of my favorite moments with you.</p>
+
+      <div class="photo-grid">
+        <div class="photo-card">
+          <img src="memory1.jpeg" alt="Memory 1">
+          <div class="photo-caption">💚 Amoulaaaaaaaa</div>
+        </div>
+
+        <div class="photo-card">
+          <img src="memory2.jpeg" alt="Memory 2">
+          <div class="photo-caption">❤️‍🩹 ktir bheb hl soura</div>
+        </div>
+
+        <div class="photo-card">
+          <img src="memory3.jpeg" alt="Memory 3" class="img-right-focus">
+          <div class="photo-caption">🤣 cozy memories</div>
+          
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Made with green vibes & bestie love 💚
+    </footer>
+  </div>
+
+  <script>
+    window.onload = () => launchConfetti();
+
+    function launchConfetti() {
+      confetti({
+        particleCount: 85,
+        spread: 70,
+        colors: ['#16a34a', '#4ade80', '#86efac', '#0d9488', '#facc15'],
+        origin: { y: 0.6 }
+      });
+    }
+
+    let blown = false;
+    function blowCandles() {
+      if (blown) return;
+      blown = true;
+      document.querySelectorAll('.flame').forEach(f => f.classList.add('out'));
+      document.getElementById('wishText').innerText = "🎉 Candles blown! Wishing you a 100% success rate this year!";
+      launchConfetti();
+    }
+  </script>
+</body>
+</html>
